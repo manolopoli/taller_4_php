@@ -1,12 +1,16 @@
-<?
+<?php
 include 'db.php';
-if (isset($_GET['id'])) {
-    $id = $_GET['id'];
-    $sql = "DELETE FROM tasks WHERE id = $id";
-    if (mysqli_query($conn, $sql)) {
-        header("Location: index.php");
-    } else {
-        echo "Error al eliminar la tarea: " . mysqli_error($conn);
+
+if (isset($_POST['task'])) {
+    $task = mysqli_real_escape_string($conn, $_POST['task']);
+    
+    if (!empty($task)) {
+        $sql = "INSERT INTO tasks (task) VALUES ('$task')";
+        if (mysqli_query($conn, $sql)) {
+            header("Location: index.php"); // Regresa al inicio
+        } else {
+            echo "Error: " . mysqli_error($conn);
+        }
     }
 }
 ?>
